@@ -1,65 +1,175 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import WealthForm from "@/components/WealthForm";
+import PercentileGauge from "@/components/PercentileGauge";
+import ThresholdsTable from "@/components/ThresholdsTable";
+import DistributionChart from "@/components/DistributionChart";
+import {
+  calculatePercentile,
+  getDataInfo,
+  PercentileResult,
+} from "@/lib/calculatePercentile";
 
 export default function Home() {
+  const [result, setResult] = useState<PercentileResult | null>(null);
+  const dataInfo = getDataInfo();
+
+  const handleSubmit = (netWorth: number, age: number) => {
+    const percentileResult = calculatePercentile(netWorth, age);
+    setResult(percentileResult);
+  };
+
+  const handleReset = () => {
+    setResult(null);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gray-900 text-white">
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        {/* Header */}
+        <header className="text-center mb-12">
+          <h1 className="text-4xl font-bold mb-4">
+            Canadian Wealth Percentile Calculator
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-gray-400 text-lg">
+            See how your net worth compares to other Canadians in your age group
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+        </header>
+
+        {!result ? (
+          /* Input Form */
+          <div className="max-w-md mx-auto">
+            <div className="bg-gray-800 rounded-xl p-8 shadow-xl">
+              <WealthForm onSubmit={handleSubmit} />
+            </div>
+
+            {/* Data source info */}
+            <p className="mt-6 text-center text-sm text-gray-500">
+              Data from Statistics Canada Survey of Financial Security 2023
+            </p>
+          </div>
+        ) : (
+          /* Results */
+          <div className="space-y-8">
+            {/* Reset button */}
+            <div className="text-center">
+              <button
+                onClick={handleReset}
+                className="text-blue-400 hover:text-blue-300 text-sm underline"
+              >
+                ← Calculate again
+              </button>
+            </div>
+
+            {/* Main percentile display */}
+            <div className="bg-gray-800 rounded-xl p-8 shadow-xl">
+              <PercentileGauge
+                percentile={result.percentile}
+                ageGroupLabel={result.ageGroupLabel}
+              />
+            </div>
+
+            {/* Distribution chart */}
+            <DistributionChart
+              ageGroup={result.ageGroup}
+              userNetWorth={result.netWorth}
+              median={result.median}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+            {/* Thresholds table */}
+            <div className="bg-gray-800 rounded-xl p-6 shadow-xl">
+              <h3 className="text-lg font-semibold mb-4">
+                Percentile Thresholds for {result.ageGroupLabel}
+              </h3>
+              <ThresholdsTable
+                thresholds={result.thresholds}
+                userPercentile={result.percentile}
+                userNetWorth={result.netWorth}
+              />
+            </div>
+
+            {/* Comparison to median */}
+            <div className="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
+              <h3 className="text-lg font-semibold mb-4">Quick Stats</h3>
+              <div className="grid grid-cols-2 gap-6">
+                <div>
+                  <p className="text-sm text-gray-400">Your Net Worth</p>
+                  <p className="text-2xl font-bold text-white">
+                    ${result.netWorth.toLocaleString("en-CA")}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-400">Median for Age Group</p>
+                  <p className="text-2xl font-bold text-green-400">
+                    ${result.median.toLocaleString("en-CA")}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-400">Average for Age Group</p>
+                  <p className="text-2xl font-bold text-yellow-400">
+                    ${result.mean.toLocaleString("en-CA")}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-400">
+                    {result.netWorth >= result.median
+                      ? "Above Median By"
+                      : "Below Median By"}
+                  </p>
+                  <p
+                    className={`text-2xl font-bold ${
+                      result.netWorth >= result.median
+                        ? "text-green-400"
+                        : "text-red-400"
+                    }`}
+                  >
+                    $
+                    {Math.abs(
+                      result.netWorth - result.median
+                    ).toLocaleString("en-CA")}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Methodology note */}
+            <div className="bg-gray-800/30 rounded-lg p-4 text-sm text-gray-500">
+              <h4 className="font-medium text-gray-400 mb-2">
+                About This Calculator
+              </h4>
+              <ul className="list-disc list-inside space-y-1">
+                <li>
+                  Percentiles are estimated using a log-normal distribution model
+                </li>
+                <li>Median values from Survey of Financial Security 2023</li>
+                <li>Mean values from StatCan Table 36-10-0660-01 ({dataInfo.dataDate})</li>
+                <li>
+                  Estimates may be less accurate at extreme values (top 1%)
+                </li>
+              </ul>
+              <p className="mt-2 text-xs">
+                Last updated: {new Date(dataInfo.lastUpdated).toLocaleDateString()}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Footer */}
+        <footer className="mt-12 text-center text-sm text-gray-600">
+          <p>
+            Data source:{" "}
+            <a
+              href="https://www150.statcan.gc.ca/n1/daily-quotidien/241029/dq241029a-eng.htm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-500 hover:underline"
+            >
+              Statistics Canada
+            </a>
+          </p>
+        </footer>
+      </div>
     </div>
   );
 }

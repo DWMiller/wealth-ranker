@@ -1,0 +1,413 @@
+{
+  "lastUpdated": "2026-01-15T02:09:44.646Z",
+  "dataDate": "2025-04",
+  "source": "Statistics Canada Survey of Financial Security 2023 (medians) + Table 36-10-0660-01 (means)",
+  "ageGroups": [
+    {
+      "key": "under35",
+      "label": "Under 35",
+      "median": 159100,
+      "mean": 418035
+    },
+    {
+      "key": "35to44",
+      "label": "35-44",
+      "median": 409300,
+      "mean": 776214
+    },
+    {
+      "key": "45to54",
+      "label": "45-54",
+      "median": 675800,
+      "mean": 1264103
+    },
+    {
+      "key": "55to64",
+      "label": "55-64",
+      "median": 873400,
+      "mean": 1527792
+    },
+    {
+      "key": "65plus",
+      "label": "65+",
+      "median": 738900,
+      "mean": 1261898
+    }
+  ],
+  "overallMedian": 519700,
+  "overallMean": 1046713,
+  "percentilesByAge": {
+    "under35": [
+      {
+        "percentile": 1,
+        "value": 6271
+      },
+      {
+        "percentile": 5,
+        "value": 16171
+      },
+      {
+        "percentile": 10,
+        "value": 26794
+      },
+      {
+        "percentile": 20,
+        "value": 49387
+      },
+      {
+        "percentile": 25,
+        "value": 62302
+      },
+      {
+        "percentile": 30,
+        "value": 76755
+      },
+      {
+        "percentile": 40,
+        "value": 111875
+      },
+      {
+        "percentile": 50,
+        "value": 159100
+      },
+      {
+        "percentile": 60,
+        "value": 226259
+      },
+      {
+        "percentile": 70,
+        "value": 329786
+      },
+      {
+        "percentile": 75,
+        "value": 406289
+      },
+      {
+        "percentile": 80,
+        "value": 512538
+      },
+      {
+        "percentile": 90,
+        "value": 944705
+      },
+      {
+        "percentile": 95,
+        "value": 1565340
+      },
+      {
+        "percentile": 99,
+        "value": 4036474
+      }
+    ],
+    "35to44": [
+      {
+        "percentile": 1,
+        "value": 29445
+      },
+      {
+        "percentile": 5,
+        "value": 63659
+      },
+      {
+        "percentile": 10,
+        "value": 96020
+      },
+      {
+        "percentile": 20,
+        "value": 157950
+      },
+      {
+        "percentile": 25,
+        "value": 190826
+      },
+      {
+        "percentile": 30,
+        "value": 226143
+      },
+      {
+        "percentile": 40,
+        "value": 307300
+      },
+      {
+        "percentile": 50,
+        "value": 409300
+      },
+      {
+        "percentile": 60,
+        "value": 545157
+      },
+      {
+        "percentile": 70,
+        "value": 740800
+      },
+      {
+        "percentile": 75,
+        "value": 877902
+      },
+      {
+        "percentile": 80,
+        "value": 1060631
+      },
+      {
+        "percentile": 90,
+        "value": 1744696
+      },
+      {
+        "percentile": 95,
+        "value": 2631630
+      },
+      {
+        "percentile": 99,
+        "value": 5689452
+      }
+    ],
+    "45to54": [
+      {
+        "percentile": 1,
+        "value": 50020
+      },
+      {
+        "percentile": 5,
+        "value": 107243
+      },
+      {
+        "percentile": 10,
+        "value": 161044
+      },
+      {
+        "percentile": 20,
+        "value": 263491
+      },
+      {
+        "percentile": 25,
+        "value": 317684
+      },
+      {
+        "percentile": 30,
+        "value": 375789
+      },
+      {
+        "percentile": 40,
+        "value": 508960
+      },
+      {
+        "percentile": 50,
+        "value": 675800
+      },
+      {
+        "percentile": 60,
+        "value": 897331
+      },
+      {
+        "percentile": 70,
+        "value": 1215325
+      },
+      {
+        "percentile": 75,
+        "value": 1437608
+      },
+      {
+        "percentile": 80,
+        "value": 1733291
+      },
+      {
+        "percentile": 90,
+        "value": 2835899
+      },
+      {
+        "percentile": 95,
+        "value": 4258596
+      },
+      {
+        "percentile": 99,
+        "value": 9130468
+      }
+    ],
+    "55to64": [
+      {
+        "percentile": 1,
+        "value": 74605
+      },
+      {
+        "percentile": 5,
+        "value": 153379
+      },
+      {
+        "percentile": 10,
+        "value": 225228
+      },
+      {
+        "percentile": 20,
+        "value": 358652
+      },
+      {
+        "percentile": 25,
+        "value": 427990
+      },
+      {
+        "percentile": 30,
+        "value": 501611
+      },
+      {
+        "percentile": 40,
+        "value": 668122
+      },
+      {
+        "percentile": 50,
+        "value": 873400
+      },
+      {
+        "percentile": 60,
+        "value": 1141748
+      },
+      {
+        "percentile": 70,
+        "value": 1520756
+      },
+      {
+        "percentile": 75,
+        "value": 1782348
+      },
+      {
+        "percentile": 80,
+        "value": 2126927
+      },
+      {
+        "percentile": 90,
+        "value": 3386910
+      },
+      {
+        "percentile": 95,
+        "value": 4973486
+      },
+      {
+        "percentile": 99,
+        "value": 10224858
+      }
+    ],
+    "65plus": [
+      {
+        "percentile": 1,
+        "value": 66573
+      },
+      {
+        "percentile": 5,
+        "value": 134744
+      },
+      {
+        "percentile": 10,
+        "value": 196224
+      },
+      {
+        "percentile": 20,
+        "value": 309331
+      },
+      {
+        "percentile": 25,
+        "value": 367722
+      },
+      {
+        "percentile": 30,
+        "value": 429496
+      },
+      {
+        "percentile": 40,
+        "value": 568526
+      },
+      {
+        "percentile": 50,
+        "value": 738900
+      },
+      {
+        "percentile": 60,
+        "value": 960331
+      },
+      {
+        "percentile": 70,
+        "value": 1271195
+      },
+      {
+        "percentile": 75,
+        "value": 1484743
+      },
+      {
+        "percentile": 80,
+        "value": 1765012
+      },
+      {
+        "percentile": 90,
+        "value": 2782401
+      },
+      {
+        "percentile": 95,
+        "value": 4051918
+      },
+      {
+        "percentile": 99,
+        "value": 8201128
+      }
+    ],
+    "overall": [
+      {
+        "percentile": 1,
+        "value": 33128
+      },
+      {
+        "percentile": 5,
+        "value": 74204
+      },
+      {
+        "percentile": 10,
+        "value": 114060
+      },
+      {
+        "percentile": 20,
+        "value": 191966
+      },
+      {
+        "percentile": 25,
+        "value": 233947
+      },
+      {
+        "percentile": 30,
+        "value": 279416
+      },
+      {
+        "percentile": 40,
+        "value": 385081
+      },
+      {
+        "percentile": 50,
+        "value": 519700
+      },
+      {
+        "percentile": 60,
+        "value": 701380
+      },
+      {
+        "percentile": 70,
+        "value": 966616
+      },
+      {
+        "percentile": 75,
+        "value": 1154484
+      },
+      {
+        "percentile": 80,
+        "value": 1406956
+      },
+      {
+        "percentile": 90,
+        "value": 2367940
+      },
+      {
+        "percentile": 95,
+        "value": 3639818
+      },
+      {
+        "percentile": 99,
+        "value": 8152949
+      }
+    ]
+  }
+}

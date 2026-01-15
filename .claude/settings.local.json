@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www150.statcan.gc.ca)",
+      "WebFetch(domain:www.statcan.gc.ca)",
+      "WebFetch(domain:thekickassentrepreneur.com)",
+      "Bash(npm install:*)",
+      "Bash(npm run update-data:*)",
+      "Bash(npm run build:*)",
+      "Bash(curl:*)",
+      "Bash(npm run dev:*)"
+    ]
+  }
+}
