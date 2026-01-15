@@ -88,26 +88,31 @@ export default function Home() {
             {/* Distribution chart */}
             <DistributionChart
               ageGroup={result.ageGroup}
+              ageGroupLabel={result.ageGroupLabel}
               userNetWorth={result.netWorth}
               median={result.median}
+              overallMedian={overallResult?.median ?? result.median}
             />
 
             {/* Thresholds table */}
             <div className="bg-gray-800 rounded-xl p-6 shadow-xl">
               <h3 className="text-lg font-semibold mb-4">
-                Percentile Thresholds for {result.ageGroupLabel}
+                Percentile Thresholds
               </h3>
               <ThresholdsTable
                 thresholds={result.thresholds}
+                overallThresholds={overallResult?.thresholds ?? []}
                 userPercentile={result.percentile}
+                overallPercentile={overallResult?.percentile ?? 0}
                 userNetWorth={result.netWorth}
+                ageGroupLabel={result.ageGroupLabel}
               />
             </div>
 
             {/* Comparison to median */}
             <div className="bg-gray-800/50 rounded-xl p-6 border border-gray-700">
               <h3 className="text-lg font-semibold mb-4">Quick Stats</h3>
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
                 <div>
                   <p className="text-sm text-gray-400">Your Net Worth</p>
                   <p className="text-2xl font-bold text-white">
@@ -115,34 +120,27 @@ export default function Home() {
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400">Median for Age Group</p>
+                  <p className="text-sm text-gray-400">Median ({result.ageGroupLabel})</p>
                   <p className="text-2xl font-bold text-green-400">
                     ${result.median.toLocaleString("en-CA")}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400">Average for Age Group</p>
+                  <p className="text-sm text-gray-400">Median (All Canadians)</p>
+                  <p className="text-2xl font-bold text-purple-400">
+                    ${overallResult?.median.toLocaleString("en-CA")}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm text-gray-400">Mean ({result.ageGroupLabel})</p>
                   <p className="text-2xl font-bold text-yellow-400">
                     ${result.mean.toLocaleString("en-CA")}
                   </p>
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400">
-                    {result.netWorth >= result.median
-                      ? "Above Median By"
-                      : "Below Median By"}
-                  </p>
-                  <p
-                    className={`text-2xl font-bold ${
-                      result.netWorth >= result.median
-                        ? "text-green-400"
-                        : "text-red-400"
-                    }`}
-                  >
-                    $
-                    {Math.abs(
-                      result.netWorth - result.median
-                    ).toLocaleString("en-CA")}
+                  <p className="text-sm text-gray-400">Mean (All Canadians)</p>
+                  <p className="text-2xl font-bold text-yellow-400">
+                    ${overallResult?.mean.toLocaleString("en-CA")}
                   </p>
                 </div>
               </div>

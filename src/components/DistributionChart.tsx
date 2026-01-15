@@ -13,14 +13,18 @@ import { getDistributionData, AgeGroup } from "@/lib/calculatePercentile";
 
 interface DistributionChartProps {
   ageGroup: AgeGroup;
+  ageGroupLabel: string;
   userNetWorth: number;
   median: number;
+  overallMedian: number;
 }
 
 export default function DistributionChart({
   ageGroup,
+  ageGroupLabel,
   userNetWorth,
   median,
+  overallMedian,
 }: DistributionChartProps) {
   const data = getDistributionData(ageGroup, userNetWorth);
 
@@ -87,17 +91,17 @@ export default function DistributionChart({
               fillOpacity={1}
               fill="url(#colorArea)"
             />
-            {/* Median line */}
+            {/* Age group median line */}
             <ReferenceLine
               x={median}
               stroke="#22c55e"
               strokeDasharray="5 5"
-              label={{
-                value: "Median",
-                fill: "#22c55e",
-                fontSize: 12,
-                position: "top",
-              }}
+            />
+            {/* Overall median line */}
+            <ReferenceLine
+              x={overallMedian}
+              stroke="#a855f7"
+              strokeDasharray="5 5"
             />
             {/* User position line */}
             {userPoint && (
@@ -105,12 +109,6 @@ export default function DistributionChart({
                 x={userNetWorth}
                 stroke="#f97316"
                 strokeWidth={2}
-                label={{
-                  value: "You",
-                  fill: "#f97316",
-                  fontSize: 12,
-                  position: "top",
-                }}
               />
             )}
           </AreaChart>
@@ -118,10 +116,14 @@ export default function DistributionChart({
       </div>
 
       {/* Legend */}
-      <div className="flex justify-center gap-6 mt-4 text-sm">
+      <div className="flex flex-wrap justify-center gap-4 mt-4 text-sm">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 bg-green-500 rounded" />
-          <span className="text-gray-400">Median ({formatCurrency(median)})</span>
+          <span className="text-gray-400">{ageGroupLabel} Median ({formatCurrency(median)})</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <div className="w-3 h-3 bg-purple-500 rounded" />
+          <span className="text-gray-400">All Canadians ({formatCurrency(overallMedian)})</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 bg-orange-500 rounded" />

@@ -1,16 +1,28 @@
 "use client";
 
+import { useState } from "react";
+
 interface ThresholdsTableProps {
   thresholds: { percentile: number; value: number }[];
+  overallThresholds: { percentile: number; value: number }[];
   userPercentile: number;
+  overallPercentile: number;
   userNetWorth: number;
+  ageGroupLabel: string;
 }
 
 export default function ThresholdsTable({
   thresholds,
+  overallThresholds,
   userPercentile,
+  overallPercentile,
   userNetWorth,
+  ageGroupLabel,
 }: ThresholdsTableProps) {
+  const [showOverall, setShowOverall] = useState(false);
+
+  const activeThresholds = showOverall ? overallThresholds : thresholds;
+  const activePercentile = showOverall ? overallPercentile : userPercentile;
   const formatCurrency = (value: number) => {
     if (value >= 1000000) {
       return `$${(value / 1000000).toFixed(1)}M`;
@@ -20,12 +32,44 @@ export default function ThresholdsTable({
 
   // Filter to show key percentiles
   const keyPercentiles = [10, 25, 50, 75, 90, 95, 99];
-  const displayThresholds = thresholds.filter((t) =>
+  const displayThresholds = activeThresholds.filter((t) =>
     keyPercentiles.includes(t.percentile)
   );
 
+  // Find the closest threshold to user's percentile
+  const closestPercentile = displayThresholds.reduce((closest, t) => {
+    const currentDiff = Math.abs(t.percentile - activePercentile);
+    const closestDiff = Math.abs(closest - activePercentile);
+    return currentDiff < closestDiff ? t.percentile : closest;
+  }, displayThresholds[0]?.percentile ?? 0);
+
   return (
-    <div className="overflow-hidden rounded-lg border border-gray-700">
+    <div>
+      {/* Toggle */}
+      <div className="flex gap-2 mb-4">
+        <button
+          onClick={() => setShowOverall(false)}
+          className={`px-3 py-1 rounded text-sm ${
+            !showOverall
+              ? "bg-blue-600 text-white"
+              : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+          }`}
+        >
+          {ageGroupLabel}
+        </button>
+        <button
+          onClick={() => setShowOverall(true)}
+          className={`px-3 py-1 rounded text-sm ${
+            showOverall
+              ? "bg-blue-600 text-white"
+              : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+          }`}
+        >
+          All Canadians
+        </button>
+      </div>
+
+      <div className="overflow-hidden rounded-lg border border-gray-700">
       <table className="w-full">
         <thead>
           <tr className="bg-gray-800">
@@ -39,9 +83,8 @@ export default function ThresholdsTable({
         </thead>
         <tbody className="divide-y divide-gray-700">
           {displayThresholds.map((threshold) => {
-            const isAtOrAbove = userPercentile >= threshold.percentile;
-            const isClosest =
-              Math.abs(threshold.percentile - userPercentile) <= 5;
+            const isAtOrAbove = activePercentile >= threshold.percentile;
+            const isClosest = threshold.percentile === closestPercentile;
 
             return (
               <tr
@@ -83,6 +126,7 @@ export default function ThresholdsTable({
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   );
 }
