@@ -7,21 +7,26 @@ import ThresholdsTable from "@/components/ThresholdsTable";
 import DistributionChart from "@/components/DistributionChart";
 import {
   calculatePercentile,
+  calculateOverallPercentile,
   getDataInfo,
   PercentileResult,
 } from "@/lib/calculatePercentile";
 
 export default function Home() {
   const [result, setResult] = useState<PercentileResult | null>(null);
+  const [overallResult, setOverallResult] = useState<PercentileResult | null>(null);
   const dataInfo = getDataInfo();
 
   const handleSubmit = (netWorth: number, age: number) => {
     const percentileResult = calculatePercentile(netWorth, age);
+    const overallPercentileResult = calculateOverallPercentile(netWorth);
     setResult(percentileResult);
+    setOverallResult(overallPercentileResult);
   };
 
   const handleReset = () => {
     setResult(null);
+    setOverallResult(null);
   };
 
   return (
@@ -62,12 +67,22 @@ export default function Home() {
               </button>
             </div>
 
-            {/* Main percentile display */}
-            <div className="bg-gray-800 rounded-xl p-8 shadow-xl">
-              <PercentileGauge
-                percentile={result.percentile}
-                ageGroupLabel={result.ageGroupLabel}
-              />
+            {/* Main percentile displays */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-gray-800 rounded-xl p-8 shadow-xl">
+                <PercentileGauge
+                  percentile={result.percentile}
+                  ageGroupLabel={result.ageGroupLabel}
+                />
+              </div>
+              {overallResult && (
+                <div className="bg-gray-800 rounded-xl p-8 shadow-xl">
+                  <PercentileGauge
+                    percentile={overallResult.percentile}
+                    ageGroupLabel={overallResult.ageGroupLabel}
+                  />
+                </div>
+              )}
             </div>
 
             {/* Distribution chart */}
@@ -144,6 +159,9 @@ export default function Home() {
                 </li>
                 <li>Median values from Survey of Financial Security 2023</li>
                 <li>Mean values from StatCan Table 36-10-0660-01 ({dataInfo.dataDate})</li>
+                <li>
+                  "All Canadians" spans all age groups (under 35 through 65+)
+                </li>
                 <li>
                   Estimates may be less accurate at extreme values (top 1%)
                 </li>

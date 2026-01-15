@@ -1,6 +1,6 @@
 import wealthData from "./data/wealth-data.json";
 
-export type AgeGroup = "under35" | "35to44" | "45to54" | "55to64" | "65plus";
+export type AgeGroup = "under35" | "35to44" | "45to54" | "55to64" | "65plus" | "overall";
 
 export interface PercentileResult {
   percentile: number;
@@ -20,6 +20,7 @@ const AGE_GROUP_LABELS: Record<AgeGroup, string> = {
   "45to54": "45-54",
   "55to64": "55-64",
   "65plus": "65+",
+  overall: "All Canadians",
 };
 
 // Get age group from numeric age
@@ -178,15 +179,83 @@ export function calculatePercentile(
   };
 }
 
+// Calculate percentile against all Canadians (regardless of age)
+export function calculateOverallPercentile(netWorth: number): PercentileResult {
+  const median = wealthData.overallMedian;
+  const mean = wealthData.overallMean;
+  const thresholds = wealthData.percentilesByAge.overall || [];
+
+  const mu = Math.log(median);
+  let sigma = 1.1;
+
+  if (mean > median) {
+    const sigmaSquared = 2 * Math.log(mean / median);
+    sigma = Math.sqrt(sigmaSquared);
+    sigma = Math.max(0.5, Math.min(2.0, sigma));
+  }
+
+  let percentile: number;
+  if (netWorth <= 0) {
+    percentile = 0;
+  } else {
+    const z = (Math.log(netWorth) - mu) / sigma;
+    percentile = Math.round(normalCDF(z) * 100);
+    percentile = Math.max(0, Math.min(100, percentile));
+  }
+
+  const milestonePercentiles = [25, 50, 75, 90, 95, 99];
+  let nextMilestone: PercentileResult["nextMilestone"] = null;
+  let prevMilestone: PercentileResult["prevMilestone"] = null;
+
+  for (const mp of milestonePercentiles) {
+    const threshold = thresholds.find((t) => t.percentile === mp);
+    if (threshold) {
+      if (mp > percentile && !nextMilestone) {
+        nextMilestone = {
+          percentile: mp,
+          value: threshold.value,
+          gap: threshold.value - netWorth,
+        };
+      }
+      if (mp <= percentile) {
+        prevMilestone = {
+          percentile: mp,
+          value: threshold.value,
+        };
+      }
+    }
+  }
+
+  return {
+    percentile,
+    ageGroup: "overall",
+    ageGroupLabel: AGE_GROUP_LABELS.overall,
+    netWorth,
+    median,
+    mean,
+    thresholds,
+    nextMilestone,
+    prevMilestone,
+  };
+}
+
 // Get distribution curve data for charting
 export function getDistributionData(
   ageGroup: AgeGroup,
   userNetWorth?: number
 ): { x: number; y: number; isUser?: boolean }[] {
-  const ageGroupData = wealthData.ageGroups.find((ag) => ag.key === ageGroup);
-  if (!ageGroupData) return [];
+  let median: number;
+  let mean: number;
 
-  const { median, mean } = ageGroupData;
+  if (ageGroup === "overall") {
+    median = wealthData.overallMedian;
+    mean = wealthData.overallMean;
+  } else {
+    const ageGroupData = wealthData.ageGroups.find((ag) => ag.key === ageGroup);
+    if (!ageGroupData) return [];
+    median = ageGroupData.median;
+    mean = ageGroupData.mean;
+  }
   const mu = Math.log(median);
   let sigma = 1.1;
 

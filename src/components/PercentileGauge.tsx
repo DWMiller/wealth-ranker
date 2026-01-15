@@ -90,15 +90,17 @@ export default function PercentileGauge({
           <span className="text-3xl">th</span>
         </div>
         <div className="text-xl text-gray-400 mt-2">
-          percentile for ages {ageGroupLabel}
+          {ageGroupLabel === "All Canadians"
+            ? "percentile among all Canadians"
+            : `percentile for ages ${ageGroupLabel}`}
         </div>
       </div>
 
       {/* Description */}
       <p className="mt-4 text-gray-500 text-sm max-w-md mx-auto">
         {percentile >= 50
-          ? `You have more wealth than ${percentile}% of Canadians in your age group.`
-          : `${100 - percentile}% of Canadians in your age group have more wealth than you.`}
+          ? `You have more wealth than ${percentile}% of ${ageGroupLabel === "All Canadians" ? "Canadians" : "Canadians in your age group"}.`
+          : `${100 - percentile}% of ${ageGroupLabel === "All Canadians" ? "Canadians" : "Canadians in your age group"} have more wealth than you.`}
       </p>
     </div>
   );
